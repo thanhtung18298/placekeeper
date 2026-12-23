@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Placekeeper</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:; media-src 'self' blob: mediastream:; connect-src 'none'; object-src 'none'">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="welcome">
+  <h1>Placekeeper</h1>
+  <p class="lede">Live captions do not wait while you write. Placekeeper marks the line where you looked down and holds it until you look back.</p>
+  <div class="choices">
+    <section>
+      <h2>Use your camera</h2>
+      <p>The Presage SmartSpectra SDK finds face points on this computer. Placekeeper uses them only to tell whether you are reading or writing. It does not save or send video or face points. The SDK contacts Presage to check your key and this device, and to download models.</p>
+      <label for="key">SmartSpectra API key</label>
+      <input id="key" type="password" autocomplete="off">
+      <label class="check"><input id="agree" type="checkbox"> I am 18 or older, and I agree to camera use for this session.</label>
+      <button id="camera" disabled>Start camera</button>
+      <p id="keyNote" role="status"></p>
+    </section>
+    <section>
+      <h2>Practice without a camera</h2>
+      <p>Hold the Down arrow key to act as if you are writing. No key or camera is needed.</p>
+      <button id="practice" class="plain">Start practice</button>
+    </section>
+  </div>
+</main>
+<div id="desk" hidden>
+  <header>
+    <div role="status"><strong id="state">Waiting for captions</strong> <span id="count"></span></div>
+    <button id="here" class="plain" hidden>I am reading (Space)</button>
+    <button id="skip" hidden>Skip to live</button>
+    <video id="cam" autoplay muted playsinline aria-label="Your camera"></video>
+  </header>
+  <div id="stage" tabindex="0" aria-label="Captions"><div id="lines"></div></div>
+  <footer>
+    <div class="row">
+      <button id="sample">Play sample lecture</button><button id="file" class="plain">Open caption file</button><button id="follow" class="plain">Follow live text file</button>
+      <button id="save" class="plain" disabled>Save transcript</button><button id="recal" class="plain">Calibrate again</button><button id="test" class="plain">Test accuracy</button><button id="hold" class="plain" aria-pressed="false">Hold to look down</button><button id="leave" class="plain">Leave</button>
+    </div>
+    <div class="row"><label for="pace">Reading speed</label><input id="pace" type="range" min="2" max="8" step="0.5" value="4"><output id="paceOut">240 words a minute</output><span id="notice" role="status"></span></div>
+  </footer>
+</div>
+<div id="cal" role="dialog" aria-modal="true" aria-labelledby="calTitle" hidden><div><h2 id="calTitle">Finding your face</h2><p id="calBody">Sit where you normally read.</p><p id="calCount" aria-live="assertive"></p></div></div>
+<script src="renderer.bundle.js"></script></body></html>

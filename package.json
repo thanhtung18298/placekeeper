@@ -1,0 +1,21 @@
+{
+  "name": "placekeeper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Captions that keep your place while you look down to write.",
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "esbuild src/renderer.js --bundle --platform=browser --format=iife --outfile=app/renderer.bundle.js",
+    "start": "npm run build && electron .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+app/renderer.bundle.js
+.env
+transcript.txt
+test-result.json
+run-log.txt
+*.mp4
+HUONG-DAN.md
+POST-DRAFT.md
+CHAY-THU.bat
